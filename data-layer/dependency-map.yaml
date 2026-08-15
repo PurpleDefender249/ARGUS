@@ -1,0 +1,43 @@
+version: 1
+
+dependencies:
+  web-frontend:
+    depends_on:
+      - customer-database
+    control_plane_dependencies:
+      - auth-service
+      - logging-service
+      - monitoring-service
+      - pdp-service
+
+  internal-api:
+    depends_on:
+      - customer-database
+    control_plane_dependencies:
+      - auth-service
+      - logging-service
+      - monitoring-service
+      - pdp-service
+
+  customer-database:
+    depends_on: []
+    control_plane_dependencies:
+      - auth-service
+      - logging-service
+      - monitoring-service
+      - pdp-service
+
+  payments-vault:
+    depends_on: []
+    control_plane_dependencies:
+      - auth-service
+      - logging-service
+      - monitoring-service
+      - pdp-service
+
+# This is the hard constraint from Section 4.3: enforcement rules affecting anything
+# listed under control_plane_dependencies above may only be generated once the
+# system reaches this posture level. Below it, the enforcement layer (Phase 5)
+# is structurally forbidden from touching these paths.
+enforcement_rule:
+  control_plane_protected_until_cpl: 1

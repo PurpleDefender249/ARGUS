@@ -1,0 +1,56 @@
+version: 1
+
+tiers:
+  public:
+    weight: 1
+    description: "Public-facing, no confidentiality requirement"
+  internal:
+    weight: 2
+    description: "Internal-only, low sensitivity"
+  sensitive:
+    weight: 4
+    description: "Customer/business-sensitive data"
+  restricted:
+    weight: 5
+    description: "Highest sensitivity, regulatory/financial-grade data"
+
+assets:
+  web-frontend:
+    tier: public
+    role: data-plane
+    description: "Customer-facing web application"
+
+  internal-api:
+    tier: internal
+    role: data-plane
+    description: "Internal service API layer"
+
+  customer-database:
+    tier: sensitive
+    role: data-plane
+    description: "Customer records database"
+
+  payments-vault:
+    tier: restricted
+    role: data-plane
+    description: "Simulated payment/credential store"
+
+  auth-service:
+    tier: internal
+    role: control-plane
+    description: "Keycloak identity provider - must remain reachable to enforce MFA/token actions"
+
+  logging-service:
+    tier: internal
+    role: control-plane
+    description: "Centralized logging / alert pipeline (Suricata + Wazuh output)"
+
+  monitoring-service:
+    tier: internal
+    role: control-plane
+    description: "Prometheus + Grafana observability stack"
+
+  pdp-service:
+    tier: internal
+    role: control-plane
+    description: "ARGUS Decision Layer - out-of-band management channel, must never be isolated except at CPL 1"
