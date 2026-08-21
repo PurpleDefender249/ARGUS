@@ -18,6 +18,7 @@ class ThreatEvent:
     S: float
     C: float
     asset_id: str
+    src_ip: str | None = None
 
     def contribution(self, now: float) -> float:
         V = get_asset_weight(self.asset_id)
@@ -47,6 +48,12 @@ class AssetState:
         recent = [e for e in self.events if now - e.timestamp <= TRAILING_WINDOW]
         domains = {e.domain for e in recent}
         return len(domains) >= 2
+
+    def latest_network_src_ip(self) -> str | None:
+        network_events = [e for e in self.events if e.domain == "network" and e.src_ip]
+        if not network_events:
+            return None
+        return max(network_events, key=lambda e: e.timestamp).src_ip
 
 
 class ThreatIndexEngine:
