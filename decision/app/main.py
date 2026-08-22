@@ -1,3 +1,4 @@
+import os
 import asyncio
 import httpx
 from fastapi import FastAPI
@@ -10,7 +11,7 @@ engine = ThreatIndexEngine()
 state_machine = PostureStateMachine()
 _last_reported_cpl: dict[str, int] = {}
 
-PEP_URL = "http://localhost:8001/enforce"
+PEP_URL = os.environ.get("ARGUS_PEP_URL", "http://localhost:8001/enforce")
 
 
 async def _enforcement_loop():
