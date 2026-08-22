@@ -1,0 +1,11 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: argus-baseline-allow
+spec:
+  nodeSelector:
+    matchLabels:
+      node-role: argus-host
+  ingress:
+    - fromEntities:
+        - all

@@ -1,0 +1,11 @@
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: argus-block-{IP_SLUG}
+spec:
+  nodeSelector:
+    matchLabels:
+      node-role: argus-host
+  ingressDeny:
+    - fromCIDR:
+        - "{IP}/32"
