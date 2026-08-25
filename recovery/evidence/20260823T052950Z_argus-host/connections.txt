@@ -1,0 +1,129 @@
+Netid State     Recv-Q Send-Q            Local Address:Port              Peer Address:Port Process                                                 
+udp   UNCONN    0      0                     127.0.0.1:36601                  0.0.0.0:*     users:(("cilium-agent",pid=4124,fd=54))                
+udp   UNCONN    0      0                    127.0.0.54:53                     0.0.0.0:*     users:(("systemd-resolve",pid=791,fd=16))              
+udp   UNCONN    0      0                 127.0.0.53%lo:53                     0.0.0.0:*     users:(("systemd-resolve",pid=791,fd=14))              
+udp   UNCONN    0      0         192.168.253.130%ens33:68                     0.0.0.0:*     users:(("systemd-network",pid=783,fd=11))              
+udp   UNCONN    0      0                       0.0.0.0:8472                   0.0.0.0:*                                                            
+udp   UNCONN    0      0                          [::]:8472                      [::]:*                                                            
+tcp   LISTEN    0      128                     0.0.0.0:1514                   0.0.0.0:*     users:(("wazuh-remoted",pid=1944,fd=4))                
+tcp   LISTEN    0      128                     0.0.0.0:1515                   0.0.0.0:*     users:(("wazuh-authd",pid=1790,fd=6))                  
+tcp   LISTEN    0      4096                    0.0.0.0:9964                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=35))                
+tcp   LISTEN    0      4096                    0.0.0.0:9964                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=34))                
+tcp   LISTEN    0      4096                    0.0.0.0:9964                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=33))                
+tcp   LISTEN    0      4096                    0.0.0.0:9964                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=32))                
+tcp   LISTEN    0      4096                  127.0.0.1:6444                   0.0.0.0:*     users:(("k3s-server",pid=1335,fd=20))                  
+tcp   LISTEN    0      4096                    0.0.0.0:22                     0.0.0.0:*     users:(("sshd",pid=7035,fd=3),("systemd",pid=1,fd=102))
+tcp   LISTEN    0      4096            192.168.253.130:4240                   0.0.0.0:*     users:(("cilium-agent",pid=4124,fd=90))                
+tcp   LISTEN    0      4096              127.0.0.53%lo:53                     0.0.0.0:*     users:(("systemd-resolve",pid=791,fd=15))              
+tcp   LISTEN    0      2048                    0.0.0.0:8003                   0.0.0.0:*     users:(("python",pid=7626,fd=13))                      
+tcp   LISTEN    0      4096                  127.0.0.1:9891                   0.0.0.0:*     users:(("cilium-operator",pid=3294,fd=4))              
+tcp   LISTEN    0      4096                  127.0.0.1:9890                   0.0.0.0:*     users:(("cilium-agent",pid=4124,fd=3))                 
+tcp   LISTEN    0      4096                  127.0.0.1:9879                   0.0.0.0:*     users:(("cilium-agent",pid=4124,fd=73))                
+tcp   LISTEN    0      4096                  127.0.0.1:9878                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=39))                
+tcp   LISTEN    0      4096                  127.0.0.1:9878                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=38))                
+tcp   LISTEN    0      4096                  127.0.0.1:9878                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=37))                
+tcp   LISTEN    0      4096                  127.0.0.1:9878                   0.0.0.0:*     users:(("cilium-envoy",pid=3258,fd=36))                
+tcp   LISTEN    0      4096                  127.0.0.1:10010                  0.0.0.0:*     users:(("containerd",pid=1714,fd=16))                  
+tcp   LISTEN    0      4096                  127.0.0.1:9234                   0.0.0.0:*     users:(("cilium-operator",pid=3294,fd=9))              
+tcp   LISTEN    0      4096                  127.0.0.1:10248                  0.0.0.0:*     users:(("k3s-server",pid=1335,fd=243))                 
+tcp   LISTEN    0      4096                  127.0.0.1:10257                  0.0.0.0:*     users:(("k3s-server",pid=1335,fd=226))                 
+tcp   LISTEN    0      4096                  127.0.0.1:10259                  0.0.0.0:*     users:(("k3s-server",pid=1335,fd=250))                 
+tcp   LISTEN    0      4096                  127.0.0.1:10258                  0.0.0.0:*     users:(("k3s-server",pid=1335,fd=234))                 
+tcp   LISTEN    0      2048                    0.0.0.0:55000                  0.0.0.0:*     users:(("python3",pid=1746,fd=46))                     
+tcp   LISTEN    0      4096                  127.0.0.1:36601                  0.0.0.0:*     users:(("cilium-agent",pid=4124,fd=53))                
+tcp   LISTEN    0      4096                 127.0.0.54:53                     0.0.0.0:*     users:(("systemd-resolve",pid=791,fd=17))              
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33846 users:(("k3s-server",pid=1335,fd=238))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9879                 127.0.0.1:35578                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:53830                                                        
+tcp   TIME-WAIT 0      0                    10.0.0.113:52932               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:33872                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=260))                 
+tcp   ESTAB     0      0                     127.0.0.1:40624                127.0.0.1:8003  users:(("curl",pid=7954,fd=5))                         
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:53834                                                        
+tcp   ESTAB     0      0                    10.0.0.113:50468               10.0.0.160:4240  users:(("cilium-agent",pid=4124,fd=89))                
+tcp   TIME-WAIT 0      0                    10.0.0.113:52942               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33858 users:(("k3s-server",pid=1335,fd=242))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:43084                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:53816                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:39262                                                        
+tcp   ESTAB     0      0                     127.0.0.1:33822                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=221))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:44658                                                        
+tcp   ESTAB     0      0               192.168.253.130:22             192.168.253.129:48510 users:(("sshd",pid=7114,fd=4),("sshd",pid=7036,fd=4))  
+tcp   ESTAB     0      0                     127.0.0.1:33846                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=237))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:38838                                                        
+tcp   ESTAB     0      0                     127.0.0.1:32886                127.0.0.1:6443  users:(("k3s-server",pid=1335,fd=229))                 
+tcp   ESTAB     0      0                     127.0.0.1:48036                127.0.0.1:6443  users:(("k3s-server",pid=1335,fd=13))                  
+tcp   TIME-WAIT 0      0                     127.0.0.1:35700                127.0.0.1:9879                                                         
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33686 users:(("k3s-server",pid=1335,fd=180))                 
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33872 users:(("k3s-server",pid=1335,fd=261))                 
+tcp   ESTAB     0      0                     127.0.0.1:32870                127.0.0.1:6443  users:(("k3s-server",pid=1335,fd=219))                 
+tcp   ESTAB     0      0                     127.0.0.1:39826                127.0.0.1:9090  users:(("prometheus",pid=1404,fd=28))                  
+tcp   ESTAB     0      0                     127.0.0.1:33858                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=241))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:44664                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:48796                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:38836                                                        
+tcp   ESTAB     0      0                    10.0.0.113:59198               10.0.0.230:10250 users:(("k3s-server",pid=1335,fd=191))                 
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33836 users:(("k3s-server",pid=1335,fd=233))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9878                 127.0.0.1:57378                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:43068                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:48810                                                        
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33866 users:(("k3s-server",pid=1335,fd=252))                 
+tcp   TIME-WAIT 0      0                    10.0.0.113:34928               10.0.0.155:8181                                                         
+tcp   TIME-WAIT 0      0                    10.0.0.113:49198               10.0.0.155:8181                                                         
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:35816                                                        
+tcp   ESTAB     0      0                     127.0.0.1:33686                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=175))                 
+tcp   TIME-WAIT 0      0                    10.0.0.113:40168               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33808 users:(("k3s-server",pid=1335,fd=222))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9878                 127.0.0.1:57368                                                        
+tcp   ESTAB     0      0                     127.0.0.1:33866                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=249))                 
+tcp   ESTAB     0      0               192.168.253.130:57250          192.168.253.130:4240  users:(("cilium-agent",pid=4124,fd=82))                
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:48804                                                        
+tcp   ESTAB     0      0               192.168.253.130:4240           192.168.253.130:57250 users:(("cilium-agent",pid=4124,fd=83))                
+tcp   TIME-WAIT 0      0                     127.0.0.1:9879                 127.0.0.1:42260                                                        
+tcp   ESTAB     0      0                     127.0.0.1:39114                127.0.0.1:6443  users:(("cilium-operator",pid=3294,fd=7))              
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:43090                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:35810                                                        
+tcp   ESTAB     0      0                     127.0.0.1:39136                127.0.0.1:6443  users:(("cilium-agent",pid=4124,fd=6))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9878                 127.0.0.1:52634                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9879                 127.0.0.1:34760                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:39288                                                        
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33822 users:(("k3s-server",pid=1335,fd=225))                 
+tcp   ESTAB     0      0                     127.0.0.1:33808                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=228))                 
+tcp   TIME-WAIT 0      0                    10.0.0.113:44366               10.0.0.155:8080                                                         
+tcp   TIME-WAIT 0      0                    10.0.0.113:49226               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:33876                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=262))                 
+tcp   TIME-WAIT 0      0                    10.0.0.113:47802               10.0.0.155:8181                                                         
+tcp   TIME-WAIT 0      0                    10.0.0.113:47792               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:33836                127.0.0.1:6444  users:(("k3s-server",pid=1335,fd=230))                 
+tcp   TIME-WAIT 0      0                     127.0.0.1:9878                 127.0.0.1:52622                                                        
+tcp   TIME-WAIT 0      0                     127.0.0.1:35578                127.0.0.1:9879                                                         
+tcp   ESTAB     0      0                     127.0.0.1:8003                 127.0.0.1:40624 users:(("python",pid=7626,fd=15))                      
+tcp   TIME-WAIT 0      0                    10.0.0.113:49236               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:39134                127.0.0.1:6443  users:(("cilium-operator",pid=3294,fd=12))             
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:39278                                                        
+tcp   ESTAB     0      0                     127.0.0.1:55964                127.0.0.1:6443  users:(("k3s-server",pid=1335,fd=31))                  
+tcp   ESTAB     0      36              192.168.253.130:22             192.168.253.129:46780 users:(("sshd",pid=7923,fd=4),("sshd",pid=7853,fd=4))  
+tcp   TIME-WAIT 0      0                     127.0.0.1:9234                 127.0.0.1:35824                                                        
+tcp   TIME-WAIT 0      0                    10.0.0.113:40160               10.0.0.155:8181                                                         
+tcp   ESTAB     0      0                     127.0.0.1:6444                 127.0.0.1:33876 users:(("k3s-server",pid=1335,fd=263))                 
+tcp   TIME-WAIT 0      0                    10.0.0.113:43328               10.0.0.155:8080                                                         
+tcp   ESTAB     0      0               192.168.253.130:42210          192.168.253.130:6443  users:(("k3s-server",pid=1335,fd=287))                 
+tcp   LISTEN    0      4096                          *:10250                        *:*     users:(("k3s-server",pid=1335,fd=248))                 
+tcp   LISTEN    0      4096                          *:9963                         *:*     users:(("cilium-operator",pid=3294,fd=8))              
+tcp   LISTEN    0      4096                       [::]:22                        [::]:*     users:(("sshd",pid=7035,fd=4),("systemd",pid=1,fd=103))
+tcp   LISTEN    0      4096                          *:9090                         *:*     users:(("prometheus",pid=1404,fd=8))                   
+tcp   LISTEN    0      4096                          *:6443                         *:*     users:(("k3s-server",pid=1335,fd=12))                  
+tcp   LISTEN    0      2048                       [::]:55000                     [::]:*     users:(("python3",pid=1746,fd=49))                     
+tcp   LISTEN    0      4096                          *:4244                         *:*     users:(("cilium-agent",pid=4124,fd=66))                
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:48036 users:(("k3s-server",pid=1335,fd=14))                  
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:9090        [::ffff:127.0.0.1]:39826 users:(("prometheus",pid=1404,fd=29))                  
+tcp   ESTAB     0      0      [::ffff:192.168.253.130]:6443       [::ffff:10.0.0.187]:37866 users:(("k3s-server",pid=1335,fd=16))                  
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:39136 users:(("k3s-server",pid=1335,fd=303))                 
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:55964 users:(("k3s-server",pid=1335,fd=183))                 
+tcp   ESTAB     0      0      [::ffff:192.168.253.130]:10250      [::ffff:10.0.0.230]:32806 users:(("k3s-server",pid=1335,fd=178))                 
+tcp   ESTAB     0      0      [::ffff:192.168.253.130]:6443  [::ffff:192.168.253.130]:42210 users:(("k3s-server",pid=1335,fd=15))                  
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:32870 users:(("k3s-server",pid=1335,fd=220))                 
+tcp   ESTAB     0      0      [::ffff:192.168.253.130]:6443       [::ffff:10.0.0.155]:48288 users:(("k3s-server",pid=1335,fd=170))                 
+tcp   ESTAB     0      0      [::ffff:192.168.253.130]:6443       [::ffff:10.0.0.230]:37448 users:(("k3s-server",pid=1335,fd=173))                 
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:32886 users:(("k3s-server",pid=1335,fd=227))                 
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:39114 users:(("k3s-server",pid=1335,fd=304))                 
+tcp   ESTAB     0      0            [::ffff:127.0.0.1]:6443        [::ffff:127.0.0.1]:39134 users:(("k3s-server",pid=1335,fd=306))                 

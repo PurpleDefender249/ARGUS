@@ -1,0 +1,6 @@
+{
+  "/etc/passwd": "1d706081b12acc257f76c55cd776ba52e688d219d99162007735cdb30d93b996",
+  "/etc/shadow": null,
+  "/etc/sudoers": null,
+  "/usr/bin/suricata": "5adbb1e2cabdb8ac8fe45776489f785ce72daa5ca238442e577bcaba3982437e"
+}

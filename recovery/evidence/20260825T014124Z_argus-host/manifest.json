@@ -1,0 +1,11 @@
+{
+  "asset_id": "argus-host",
+  "suspect_ip": "192.168.50.20",
+  "reason": "direct-test",
+  "captured_at": "20260825T014124Z",
+  "files": [
+    "processes.txt",
+    "connections.txt",
+    "capture.pcap"
+  ]
+}

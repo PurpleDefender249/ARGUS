@@ -1,0 +1,330 @@
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           2  0.0  0.0      0     0 ?        S    05:25   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [pool_workqueue_release]
+root           4  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-rcu_g]
+root           5  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-rcu_p]
+root           6  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-slub_]
+root           7  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-netns]
+root           8  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:0-events]
+root           9  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:1-events]
+root          10  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/0:0H-events_highpri]
+root          11  0.1  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:0-events_unbound]
+root          12  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-mm_pe]
+root          13  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [rcu_tasks_kthread]
+root          14  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [rcu_tasks_rude_kthread]
+root          15  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [rcu_tasks_trace_kthread]
+root          16  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [ksoftirqd/0]
+root          17  0.1  0.0      0     0 ?        I    05:25   0:00  \_ [rcu_preempt]
+root          18  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [migration/0]
+root          19  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [idle_inject/0]
+root          20  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [cpuhp/0]
+root          21  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [cpuhp/1]
+root          22  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [idle_inject/1]
+root          23  0.3  0.0      0     0 ?        S    05:25   0:01  \_ [migration/1]
+root          24  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [ksoftirqd/1]
+root          25  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:0-events]
+root          26  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/1:0H-kblockd]
+root          27  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [cpuhp/2]
+root          28  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [idle_inject/2]
+root          29  0.3  0.0      0     0 ?        S    05:25   0:01  \_ [migration/2]
+root          30  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [ksoftirqd/2]
+root          31  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:0-mm_percpu_wq]
+root          32  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/2:0H-events_highpri]
+root          33  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [cpuhp/3]
+root          34  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [idle_inject/3]
+root          35  0.3  0.0      0     0 ?        S    05:25   0:01  \_ [migration/3]
+root          36  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [ksoftirqd/3]
+root          37  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:0-events]
+root          38  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/3:0H-events_highpri]
+root          39  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [kdevtmpfs]
+root          40  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-inet_]
+root          41  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [kauditd]
+root          42  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:2-events]
+root          43  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:1-events]
+root          44  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:2-events]
+root          45  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [khungtaskd]
+root          46  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:1-events_unbound]
+root          47  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [oom_reaper]
+root          48  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:2-events_unbound]
+root          49  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-write]
+root          50  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [kcompactd0]
+root          51  0.0  0.0      0     0 ?        SN   05:25   0:00  \_ [ksmd]
+root          52  0.0  0.0      0     0 ?        SN   05:25   0:00  \_ [khugepaged]
+root          53  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kinte]
+root          54  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kbloc]
+root          55  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-blkcg]
+root          56  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/9-acpi]
+root          57  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:1-events]
+root          58  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-tpm_d]
+root          59  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-ata_s]
+root          60  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-md]
+root          61  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-md_bi]
+root          62  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-edac-]
+root          63  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-devfr]
+root          64  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [watchdogd]
+root          65  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-quota]
+root          66  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/1:1H-kblockd]
+root          67  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [kswapd0]
+root          68  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [ecryptfs-kthread]
+root          69  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kthro]
+root          70  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/24-pciehp]
+root          71  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/25-pciehp]
+root          72  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/26-pciehp]
+root          73  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/27-pciehp]
+root          74  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/28-pciehp]
+root          75  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/29-pciehp]
+root          76  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/30-pciehp]
+root          77  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/31-pciehp]
+root          78  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/32-pciehp]
+root          79  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/33-pciehp]
+root          80  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/34-pciehp]
+root          81  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/35-pciehp]
+root          82  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/36-pciehp]
+root          83  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/37-pciehp]
+root          84  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/38-pciehp]
+root          85  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/39-pciehp]
+root          86  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/40-pciehp]
+root          87  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/41-pciehp]
+root          88  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/42-pciehp]
+root          89  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/43-pciehp]
+root          90  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/44-pciehp]
+root          91  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/45-pciehp]
+root          92  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/46-pciehp]
+root          93  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/47-pciehp]
+root          94  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/48-pciehp]
+root          95  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/49-pciehp]
+root          96  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/50-pciehp]
+root          97  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/51-pciehp]
+root          98  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/52-pciehp]
+root          99  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/53-pciehp]
+root         100  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/54-pciehp]
+root         101  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/55-pciehp]
+root         102  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-acpi_]
+root         103  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_0]
+root         104  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         105  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_1]
+root         106  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         107  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:3-events_unbound]
+root         108  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:4-events_freezable_power_]
+root         109  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:5-events_unbound]
+root         110  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-mld]
+root         111  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-ipv6_]
+root         113  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:2-events]
+root         119  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kstrp]
+root         120  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:1-events]
+root         122  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/u257:0]
+root         127  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-crypt]
+root         128  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:2-events]
+root         129  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:3-events]
+root         138  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-charg]
+root         139  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:3-events]
+root         166  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/0:1H-kblockd]
+root         188  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/2:1H-kblockd]
+root         189  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/3:1H-kblockd]
+root         195  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-mpt_p]
+root         196  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-mpt/0]
+root         213  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_2]
+root         214  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         215  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_3]
+root         216  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         217  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_4]
+root         218  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         219  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_5]
+root         220  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         221  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_6]
+root         222  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         223  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_7]
+root         224  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         225  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_8]
+root         226  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         227  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_9]
+root         228  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         229  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_10]
+root         230  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         231  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_11]
+root         232  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_12]
+root         233  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         234  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         235  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_13]
+root         236  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         237  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_14]
+root         238  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         239  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_15]
+root         240  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         241  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_16]
+root         242  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         243  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_17]
+root         244  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         245  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_18]
+root         246  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         247  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_19]
+root         248  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         249  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_20]
+root         250  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         251  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_21]
+root         252  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         253  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_22]
+root         254  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         255  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_23]
+root         256  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         257  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_24]
+root         258  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         259  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_25]
+root         260  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         261  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_26]
+root         262  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         263  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_27]
+root         264  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         265  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_28]
+root         266  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         267  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_29]
+root         268  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         269  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_30]
+root         270  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         271  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_31]
+root         272  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         273  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [scsi_eh_32]
+root         274  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-scsi_]
+root         275  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:6-events_unbound]
+root         276  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:7-events_unbound]
+root         277  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:8-events_unbound]
+root         278  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:9-events_unbound]
+root         279  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:10-events_unbound]
+root         280  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:11-events_unbound]
+root         281  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:12-events_unbound]
+root         282  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:13-events_unbound]
+root         283  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:14-events_unbound]
+root         284  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:15-events_unbound]
+root         285  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:16-events_unbound]
+root         286  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:17-events_unbound]
+root         287  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:18-events_unbound]
+root         288  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:19-events_unbound]
+root         289  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:20-events_unbound]
+root         290  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:21-events_unbound]
+root         291  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:22-ext4-rsv-conversion]
+root         292  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:23-ext4-rsv-conversion]
+root         293  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:24-flush-252:0]
+root         294  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:25-events_unbound]
+root         295  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:26-ext4-rsv-conversion]
+root         296  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:27-events_unbound]
+root         297  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:28-events_unbound]
+root         298  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:29-ipv6_addrconf]
+root         299  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:30-events_unbound]
+root         300  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:31-events_unbound]
+root         301  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:32-events_unbound]
+root         302  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/u256:33]
+root         324  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kdmfl]
+root         353  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-raid5]
+root         392  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [jbd2/dm-0-8]
+root         393  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-ext4-]
+root         455  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [psimon]
+root         486  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:3-events]
+root         488  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kmpat]
+root         489  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-kmpat]
+root         490  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:4-events]
+root         491  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:5]
+root         579  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [psimon]
+root         645  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/1:2H]
+root         647  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/57-vmw_vmci]
+root         648  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/58-vmw_vmci]
+root         649  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/59-vmw_vmci]
+root         668  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [irq/16-vmwgfx]
+root         669  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-ttm]
+root         754  0.0  0.0      0     0 ?        S    05:25   0:00  \_ [jbd2/sda2-8]
+root         755  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-ext4-]
+root         780  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:4-mm_percpu_wq]
+root         796  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:4-events]
+root         859  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-cfg80]
+root        4701  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:5-events]
+root        4961  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:3-events]
+root        4968  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:4-events]
+root        4969  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:5-rcu_gp]
+root        5090  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:6-events]
+root        5091  0.1  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/1:7-events]
+root        5101  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/0:6-events]
+root        5129  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/2:6-events]
+root        5207  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:5-events]
+root        5215  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:6-events]
+root        5252  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:7-events]
+root        5253  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:8-events]
+root        5254  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:9-events]
+root        5255  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:10-events]
+root        5256  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:11-events]
+root        5257  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:12-events]
+root        5292  0.0  0.0      0     0 ?        I    05:25   0:00  \_ [kworker/3:13-events]
+root        5303  0.0  0.0      0     0 ?        I<   05:25   0:00  \_ [kworker/R-tls-s]
+root           1  0.9  0.1  22384 13640 ?        Ss   05:25   0:02 /sbin/init
+root         460  0.1  0.1  50576 16020 ?        S<s  05:25   0:00 /usr/lib/systemd/systemd-journald
+root         500  0.0  0.2 354628 27560 ?        SLsl 05:25   0:00 /sbin/multipathd -d -s
+root         540  0.1  0.0  31152 10020 ?        Ss   05:25   0:00 /usr/lib/systemd/systemd-udevd
+systemd+     783  0.0  0.0  19020  9660 ?        Ss   05:25   0:00 /usr/lib/systemd/systemd-networkd
+systemd+     791  0.0  0.0  21468 13008 ?        Ss   05:25   0:00 /usr/lib/systemd/systemd-resolved
+systemd+     798  0.0  0.0  91028  7920 ?        Ssl  05:25   0:00 /usr/lib/systemd/systemd-timesyncd
+root         902  0.0  0.0  53468 12120 ?        Ss   05:25   0:00 /usr/bin/VGAuthService
+root         903  0.2  0.0 242224  9592 ?        Ssl  05:25   0:00 /usr/bin/vmtoolsd
+message+    1123  0.1  0.0   9940  5676 ?        Ss   05:25   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+polkitd     1144  0.0  0.0 308164  8112 ?        Ssl  05:25   0:00 /usr/lib/polkit-1/polkitd --no-debug
+root        1150  0.3  0.0   2616  1636 ?        Ss   05:25   0:00 /bin/sh /snap/prometheus/86/bin/prometheus.wrapper
+root        1404  0.6  0.5 986392 73208 ?        Sl   05:25   0:01  \_ /snap/prometheus/86/bin/prometheus --config.file /var/snap/prometheus/86/prometheus.yml --storage.tsdb.path=/var/snap/prometheus/common
+root        1153  0.7  0.3 1999032 40660 ?       Ssl  05:25   0:02 /snap/snapd/current/usr/lib/snapd/snapd
+root        1157  0.0  0.0  18160  8940 ?        Ss   05:25   0:00 /usr/lib/systemd/systemd-logind
+root        1161  0.0  0.1 468960 13652 ?        Ssl  05:25   0:00 /usr/libexec/udisks2/udisksd
+root        1181  0.2  0.3 1969644 44076 ?       Ssl  05:25   0:00 /usr/bin/containerd
+root        1209  0.0  0.1 109644 23204 ?        Ssl  05:25   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+syslog      1239  0.0  0.0 222508  6340 ?        Ssl  05:25   0:00 /usr/sbin/rsyslogd -n -iNONE
+root        1240  0.0  0.0 392096 12860 ?        Ssl  05:25   0:00 /usr/sbin/ModemManager
+root        1301  0.3  0.6 2099112 88332 ?       Ssl  05:25   0:00 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+root        1304  0.0  0.0   6824  2908 ?        Ss   05:25   0:00 /usr/sbin/cron -f -P
+root        1327  0.0  0.0   6948  4860 tty1     Ss   05:25   0:00 /bin/login -p --
+socadmin    5239  0.0  0.0   8788  5780 tty1     S+   05:25   0:00  \_ -bash
+root        1335 15.1  4.1 1890180 564252 ?      Ssl  05:25   0:42 /usr/local/bin/k3s server
+root        1714  1.7  1.2 1550768 169636 ?      Sl   05:25   0:04  \_ containerd 
+root        1356  9.8  3.9 979064 537424 ?       Ssl  05:25   0:27 /usr/bin/suricata -D --af-packet -c /etc/suricata/suricata.yaml --pidfile /run/suricata.pid
+wazuh       1746  1.1  0.8 863096 111528 ?       Sl   05:25   0:03 /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+wazuh       1747  0.0  0.4 152376 61364 ?        S    05:25   0:00  \_ /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+wazuh       1748  0.0  0.4 152376 60476 ?        S    05:25   0:00  \_ /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+wazuh       1751  0.0  0.4 234304 61472 ?        S    05:25   0:00  \_ /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+wazuh       1754  0.0  0.4 447304 61524 ?        S    05:25   0:00  \_ /var/ossec/framework/python/bin/python3 /var/ossec/api/scripts/wazuh_apid.py
+root        1790  0.0  0.0 110288  9524 ?        Sl   05:25   0:00 /var/ossec/bin/wazuh-authd
+wazuh       1805  0.2  0.1 1218556 22612 ?       Sl   05:25   0:00 /var/ossec/bin/wazuh-db
+root        1850  0.0  0.0  27900  4440 ?        Sl   05:25   0:00 /var/ossec/bin/wazuh-execd
+wazuh       1868  0.2  0.2 2150092 35284 ?       Sl   05:25   0:00 /var/ossec/bin/wazuh-analysisd
+root        1929  6.1  0.1 348856 15808 ?        SNl  05:25   0:16 /var/ossec/bin/wazuh-syscheckd
+wazuh       1944  0.2  0.1 703288 13932 ?        Sl   05:25   0:00 /var/ossec/bin/wazuh-remoted
+root        1979  0.0  0.1 744360 20036 ?        Sl   05:25   0:00 /var/ossec/bin/wazuh-logcollector
+wazuh       1999  0.0  0.0  27864  4676 ?        Sl   05:25   0:00 /var/ossec/bin/wazuh-monitord
+root        2042  1.0  0.5 1109164 74592 ?       Sl   05:25   0:02 /var/ossec/bin/wazuh-modulesd
+root        2970  0.2  0.1 1339944 17384 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id 54413e93fa67ef205ee3db3fe857893c22060bc6428be1c162d8b43a7f397b3e -address /run/k3s/containerd/containerd.sock
+65535       3100  0.0  0.0   1020   708 ?        Ss   05:25   0:00  \_ /pause
+root        3182  0.0  0.0   4396  2180 ?        Ss   05:25   0:00  \_ /usr/bin/cilium-envoy-starter -- -c /var/run/cilium/envoy/bootstrap-config.json --base-id 0 --log-level info
+root        3258  0.5  0.3 3349104 49004 ?       Sl   05:25   0:01      \_ /usr/bin/cilium-envoy -c /var/run/cilium/envoy/bootstrap-config.json --base-id 0 --log-level info
+root        3088  0.3  0.1 1274592 18104 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id 1775bdf475e14c56a52b63bd61098bef6132c72901ba2f8c9bbec6485b315836 -address /run/k3s/containerd/containerd.sock
+65535       3124  0.0  0.0   1020   700 ?        Ss   05:25   0:00  \_ /pause
+root        4124  8.3  1.4 1430896 193932 ?      Ssl  05:25   0:21  \_ cilium-agent --config-dir=/tmp/cilium/config-map
+root        4327  0.0  0.0 1231428 5908 ?        Sl   05:25   0:00      \_ cilium-health-responder --listen 4240 --pidfile /var/run/cilium/state/health-endpoint.pid
+root        3204  0.2  0.1 1274848 17464 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id 092fb653218e6f057d1af43433e5812ff0b30c5b8c4aabbab862c73f929ff714 -address /run/k3s/containerd/containerd.sock
+65535       3252  0.0  0.0   1020   704 ?        Ss   05:25   0:00  \_ /pause
+root        3294  0.8  0.8 1342544 114476 ?      Ssl  05:25   0:02  \_ cilium-operator-generic --config-dir=/tmp/cilium/config-map --debug=false
+root        4652  0.2  0.1 1274592 17316 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id cbd9fe497b93eb87aedb33a72b0fa093fb29b62226af125bfa45ab35ade059d9 -address /run/k3s/containerd/containerd.sock
+65535       4721  0.0  0.0   1020   708 ?        Ss   05:25   0:00  \_ /pause
+root        4798  0.0  0.2 1312044 39148 ?       Ssl  05:25   0:00  \_ local-path-provisioner start --config /etc/config/config.json
+root        4673  0.2  0.1 1274848 17160 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id 2351b8ac24298c8a1cc8dce64f034a7cdc4e47ad42d54854fdb456291d1893a1 -address /run/k3s/containerd/containerd.sock
+65535       4722  0.0  0.0   1020   700 ?        Ss   05:25   0:00  \_ /pause
+65532       4820  0.5  0.4 1334444 59100 ?       Ssl  05:25   0:01  \_ /coredns -conf /etc/coredns/Corefile
+root        4719  0.2  0.1 1274336 17112 ?       Sl   05:25   0:00 /var/lib/rancher/k3s/data/e1784de142752c8bc4497493cd3619f1edd74e766794812f339d7eb194d89ef4/bin/containerd-shim-runc-v2 -namespace k8s.io -id ad2bd11103eb6ad315bda2ff4d6996a2573f5d58fc68be8b28a54b50f2edf63b -address /run/k3s/containerd/containerd.sock
+65535       4756  0.0  0.0   1020   704 ?        Ss   05:25   0:00  \_ /pause
+socadmin    4841  0.7  0.4 1396520 67092 ?       Ssl  05:25   0:01  \_ /metrics-server --cert-dir=/tmp --secure-port=10250 --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname --kubelet-use-node-status-port --metric-resolution=15s --tls-cipher-suites=TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
+socadmin    5222  0.0  0.0  20552 11704 ?        Ss   05:25   0:00 /usr/lib/systemd/systemd --user
+socadmin    5223  0.0  0.0  21164  3572 ?        S    05:25   0:00  \_ (sd-pam)
+root        7035  0.0  0.0  12020  8368 ?        Ss   05:27   0:00 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+root        7036  0.0  0.0  14960 10560 ?        Ss   05:27   0:00  \_ sshd: socadmin [priv]
+socadmin    7114  0.6  0.0  15092  7132 ?        S    05:27   0:01  |   \_ sshd: socadmin@pts/0
+socadmin    7115  0.0  0.0   8780  5796 pts/0    Ss   05:27   0:00  |       \_ -bash
+root        7609  0.0  0.0  16916  7484 pts/0    S+   05:28   0:00  |           \_ sudo .venv/bin/python -m uvicorn forensics:app --host 0.0.0.0 --port 8003
+root        7625  0.0  0.0  16916  2552 pts/1    Ss   05:28   0:00  |               \_ sudo .venv/bin/python -m uvicorn forensics:app --host 0.0.0.0 --port 8003
+root        7626  1.0  0.3 232648 49772 pts/1    Sl+  05:28   0:00  |                   \_ .venv/bin/python -m uvicorn forensics:app --host 0.0.0.0 --port 8003
+root        7957  0.0  0.0  12316  5492 pts/1    R+   05:29   0:00  |                       \_ ps auxf
+root        7853  0.1  0.0  14968 10552 ?        Ss   05:29   0:00  \_ sshd: socadmin [priv]
+socadmin    7923  0.0  0.0  14968  7120 ?        S    05:29   0:00      \_ sshd: socadmin@pts/2
+socadmin    7924  0.2  0.0   8780  5724 pts/2    Ss   05:29   0:00          \_ -bash
+socadmin    7954 25.0  0.0  23756 10872 pts/2    S+   05:29   0:00              \_ curl -X POST http://localhost:8003/capture -H Content-Type: application/json -d {"asset_id": "argus-host", "suspect_ip": "192.168.50.20", "reason": "manual-test"}

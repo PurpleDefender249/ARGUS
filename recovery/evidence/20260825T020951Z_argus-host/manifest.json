@@ -1,0 +1,11 @@
+{
+  "asset_id": "argus-host",
+  "suspect_ip": "192.168.50.20",
+  "reason": "escalation to CPL 1",
+  "captured_at": "20260825T020951Z",
+  "files": [
+    "processes.txt",
+    "connections.txt",
+    "capture.pcap"
+  ]
+}
