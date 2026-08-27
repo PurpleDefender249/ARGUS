@@ -1,4 +1,14 @@
-*.log
-.env
+# Python virtual environments (regenerate via requirements.txt)
+.venv/
 __pycache__/
 *.pyc
+
+# Runtime data / generated state - not source, not meant for version control
+observability/grafana_data/
+observability/prometheus/data/
+recovery/n8n_data/
+recovery/evidence/
+
+# Logs
+*.log
+.env
