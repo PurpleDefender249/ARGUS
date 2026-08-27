@@ -38,3 +38,9 @@ resource contention and environmental ambiguity.
   duplicate events but is actually correct Prometheus Counter semantics.
 - httpx client timeout in the PDP's enforcement loop increased 10s -> 20s
   after forensic capture calls (tcpdump + n8n overhead) were timing out.
+## Note on evidence and version control
+recovery/evidence/ is intentionally excluded from git (.gitignore) - real
+forensic evidence belongs in its own protected, immutable storage location
+(Section 4.7's WORM design), not in a source-control history alongside
+application code. Grafana's and n8n's internal databases are similarly
+excluded as regenerable runtime state, not source artifacts.
