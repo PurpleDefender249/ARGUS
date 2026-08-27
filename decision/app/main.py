@@ -2,7 +2,9 @@ import asyncio
 import os
 import time
 import httpx
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
+from prometheus_client import Gauge, Counter, generate_latest, CONTENT_TYPE_LATEST
+
 from app.threat_index import ThreatIndexEngine
 from app.cpl import PostureStateMachine, score_to_cpl
 from app.ingestion import start_ingestion
@@ -11,18 +13,52 @@ app = FastAPI(title="ARGUS PDP - Threat Index Engine")
 engine = ThreatIndexEngine()
 state_machine = PostureStateMachine()
 _last_reported_cpl: dict[str, int] = {}
+_pending_approvals: dict[str, dict] = {}
 
+# --- Configuration ---
 PEP_URL = os.environ.get("ARGUS_PEP_URL", "http://localhost:8001/enforce")
 N8N_CAPTURE_URL = "http://localhost:5678/webhook/capture"
 N8N_VERIFY_URL = "http://localhost:5678/webhook/verify"
 FORENSIC_CPL_THRESHOLD = 2
 
+# --- Prometheus metrics (Phase 7) ---
+metric_threat_index = Gauge(
+    "argus_threat_index", "Current Threat Index per asset", ["asset_id"]
+)
+metric_cpl = Gauge(
+    "argus_cpl", "Current Containment Posture Level per asset", ["asset_id"]
+)
+metric_enforcement_actions = Counter(
+    "argus_enforcement_actions_total", "Enforcement actions taken",
+    ["asset_id", "cpl", "backend"]
+)
+metric_verification_results = Counter(
+    "argus_verification_results_total", "Recovery verification outcomes",
+    ["asset_id", "result"]
+)
+metric_forensic_captures = Counter(
+    "argus_forensic_captures_total", "Forensic captures triggered", ["asset_id"]
+)
+
+
+def _backend_name() -> str:
+    if "8002" in PEP_URL:
+        return "cilium"
+    if "8001" in PEP_URL:
+        return "nftables"
+    return "unknown"
+
 
 async def _enforcement_loop():
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with httpx.AsyncClient(timeout=20) as client:
         while True:
             for asset_id in engine.all_asset_ids():
                 eval_result = engine.evaluate(asset_id)
+
+                # Keep live gauges current every cycle, regardless of whether
+                # a posture change happens this pass.
+                metric_threat_index.labels(asset_id=asset_id).set(eval_result["score"])
+
                 cpl, pending_verification = state_machine.evaluate(
                     asset_id, eval_result["score"], eval_result["corroborated"]
                 )
@@ -36,22 +72,37 @@ async def _enforcement_loop():
                             state_machine.posture[asset_id] = target_cpl
                             state_machine.last_change[asset_id] = time.time()
                             cpl = target_cpl
+                            metric_verification_results.labels(
+                                asset_id=asset_id, result="passed"
+                            ).inc()
                             print(f"[recovery] verification PASSED for {asset_id}, de-escalating to CPL {cpl}")
                         else:
+                            metric_verification_results.labels(
+                                asset_id=asset_id, result="failed"
+                            ).inc()
                             print(f"[recovery] verification FAILED for {asset_id}: {result.get('reasons')} - holding at CPL {cpl}")
                     except httpx.HTTPError as e:
-                        print(f"[recovery] verification call failed: {e} - holding current posture (fail-closed)")
+                        metric_verification_results.labels(
+                            asset_id=asset_id, result="unreachable"
+                        ).inc()
+                        print(f"[recovery] verification call failed: {type(e).__name__}: {e!r} - holding current posture (fail-closed)")
+
+                metric_cpl.labels(asset_id=asset_id).set(cpl)
 
                 if _last_reported_cpl.get(asset_id) != cpl:
                     state = engine.assets.get(asset_id)
                     suspect_ip = state.latest_network_src_ip() if state else None
+
                     try:
                         resp = await client.post(PEP_URL, json={
                             "asset_id": asset_id, "cpl": cpl, "suspect_ip": suspect_ip
                         })
                         print(f"[enforcement] CPL {cpl} for {asset_id} -> {resp.json()}")
+                        metric_enforcement_actions.labels(
+                            asset_id=asset_id, cpl=str(cpl), backend=_backend_name()
+                        ).inc()
                     except httpx.HTTPError as e:
-                        print(f"[enforcement] FAILED to reach PEP: {e}")
+                        print(f"[enforcement] FAILED to reach PEP: {type(e).__name__}: {e!r}")
 
                     if cpl <= FORENSIC_CPL_THRESHOLD:
                         try:
@@ -60,10 +111,12 @@ async def _enforcement_loop():
                                 "reason": f"escalation to CPL {cpl}"
                             })
                             print(f"[recovery] forensic capture triggered for {asset_id}")
+                            metric_forensic_captures.labels(asset_id=asset_id).inc()
                         except httpx.HTTPError as e:
                             print(f"[recovery] capture trigger failed: {type(e).__name__}: {e!r}")
 
                     _last_reported_cpl[asset_id] = cpl
+
             await asyncio.sleep(2)
 
 
@@ -95,3 +148,21 @@ def status():
             "seconds_since_last_cpl_change": round(now - last_change, 1) if last_change else None,
         }
     return result
+
+
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
+@app.get("/pending-approvals")
+def pending_approvals():
+    return _pending_approvals
+
+
+@app.post("/pending-approvals/{approval_id}/decide")
+def decide_approval(approval_id: str, decision: dict):
+    if approval_id in _pending_approvals:
+        _pending_approvals[approval_id]["decision"] = decision.get("approved", False)
+        _pending_approvals[approval_id]["decided"] = True
+    return {"status": "recorded"}
