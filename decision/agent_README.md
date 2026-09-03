@@ -42,3 +42,10 @@ openai/gpt-oss-120b per Groq's official deprecation guidance. This is a
 second real instance (after Gemini's free-tier quota) of the "vendor
 churn is a real operational risk for a bounded external-API dependency"
 finding relevant to Section 7's production-readiness discussion.
+## Observed: Groq gpt-oss-120b spurious "json" tool call
+Occasionally emits its final verdict as a tool call named "json" rather
+than plain text, even though no such tool is defined - a known behavior
+with this model family. Originally caught safely by the generic exception
+handler (fail-closed to Insufficient Context); now explicitly recovered
+by parsing the arguments of any tool call named "json" directly, so a
+genuinely good verdict isn't discarded due to a formatting quirk.
