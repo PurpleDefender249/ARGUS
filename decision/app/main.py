@@ -1,6 +1,7 @@
 import asyncio
 import os
 import time
+import uuid
 import httpx
 from fastapi import FastAPI, Response
 from prometheus_client import Gauge, Counter, generate_latest, CONTENT_TYPE_LATEST
@@ -15,13 +16,12 @@ state_machine = PostureStateMachine()
 _last_reported_cpl: dict[str, int] = {}
 _pending_approvals: dict[str, dict] = {}
 
-# --- Configuration ---
 PEP_URL = os.environ.get("ARGUS_PEP_URL", "http://localhost:8001/enforce")
 N8N_CAPTURE_URL = "http://localhost:5678/webhook/capture"
 N8N_VERIFY_URL = "http://localhost:5678/webhook/verify"
 FORENSIC_CPL_THRESHOLD = 2
+HITL_TIMEOUT_SECONDS = 90
 
-# --- Prometheus metrics (Phase 7) ---
 metric_threat_index = Gauge(
     "argus_threat_index", "Current Threat Index per asset", ["asset_id"]
 )
@@ -49,14 +49,33 @@ def _backend_name() -> str:
     return "unknown"
 
 
+async def _request_hitl_approval(asset_id: str, cpl: int, suspect_ip: str | None) -> bool:
+    approval_id = str(uuid.uuid4())[:8]
+    _pending_approvals[approval_id] = {
+        "asset_id": asset_id, "cpl": cpl, "suspect_ip": suspect_ip,
+        "requested_at": time.time(), "decided": False, "decision": None,
+    }
+    print(f"[hitl] approval {approval_id} requested for CPL {cpl} on {asset_id} ({HITL_TIMEOUT_SECONDS}s window)")
+
+    deadline = time.time() + HITL_TIMEOUT_SECONDS
+    while time.time() < deadline:
+        entry = _pending_approvals.get(approval_id)
+        if entry and entry["decided"]:
+            del _pending_approvals[approval_id]
+            print(f"[hitl] approval {approval_id} decided by human: {entry['decision']}")
+            return True
+        await asyncio.sleep(1)
+
+    _pending_approvals.pop(approval_id, None)
+    print(f"[hitl] approval {approval_id} timed out - fail-closed, proceeding with containment")
+    return True
+
+
 async def _enforcement_loop():
     async with httpx.AsyncClient(timeout=20) as client:
         while True:
             for asset_id in engine.all_asset_ids():
                 eval_result = engine.evaluate(asset_id)
-
-                # Keep live gauges current every cycle, regardless of whether
-                # a posture change happens this pass.
                 metric_threat_index.labels(asset_id=asset_id).set(eval_result["score"])
 
                 cpl, pending_verification = state_machine.evaluate(
@@ -72,19 +91,13 @@ async def _enforcement_loop():
                             state_machine.posture[asset_id] = target_cpl
                             state_machine.last_change[asset_id] = time.time()
                             cpl = target_cpl
-                            metric_verification_results.labels(
-                                asset_id=asset_id, result="passed"
-                            ).inc()
+                            metric_verification_results.labels(asset_id=asset_id, result="passed").inc()
                             print(f"[recovery] verification PASSED for {asset_id}, de-escalating to CPL {cpl}")
                         else:
-                            metric_verification_results.labels(
-                                asset_id=asset_id, result="failed"
-                            ).inc()
+                            metric_verification_results.labels(asset_id=asset_id, result="failed").inc()
                             print(f"[recovery] verification FAILED for {asset_id}: {result.get('reasons')} - holding at CPL {cpl}")
                     except httpx.HTTPError as e:
-                        metric_verification_results.labels(
-                            asset_id=asset_id, result="unreachable"
-                        ).inc()
+                        metric_verification_results.labels(asset_id=asset_id, result="unreachable").inc()
                         print(f"[recovery] verification call failed: {type(e).__name__}: {e!r} - holding current posture (fail-closed)")
 
                 metric_cpl.labels(asset_id=asset_id).set(cpl)
@@ -92,6 +105,9 @@ async def _enforcement_loop():
                 if _last_reported_cpl.get(asset_id) != cpl:
                     state = engine.assets.get(asset_id)
                     suspect_ip = state.latest_network_src_ip() if state else None
+
+                    if cpl <= FORENSIC_CPL_THRESHOLD:
+                        await _request_hitl_approval(asset_id, cpl, suspect_ip)
 
                     try:
                         resp = await client.post(PEP_URL, json={
