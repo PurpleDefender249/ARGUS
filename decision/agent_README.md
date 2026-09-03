@@ -49,3 +49,18 @@ with this model family. Originally caught safely by the generic exception
 handler (fail-closed to Insufficient Context); now explicitly recovered
 by parsing the arguments of any tool call named "json" directly, so a
 genuinely good verdict isn't discarded due to a formatting quirk.
+## Phase 8 final verification (complete)
+Full HITL behavior matrix proven with real logs:
+- Timeout path: approval requested, no human response, correctly proceeds
+  fail-closed after the timeout window (confirmed in earlier test run).
+- Approval path: approval requested, human submits POST .../decide within
+  the window, correctly proceeds immediately rather than waiting out the
+  full timeout (this run, approval 1baa1140).
+Agent verdicts confirmed across all three categories with real reasoning
+tied to actual context (watchlist matches, recent event correlation,
+missing-context caution) - Confirmed Attack, Suspected False Positive,
+and Insufficient Context all observed with corrective events (or
+deliberate non-events for Insufficient Context) correctly feeding the
+deterministic Threat Index formula. HITL_TIMEOUT_SECONDS reverted to its
+designed value (30s) after testing with an extended window (90s) for
+manual-approval reliability.
