@@ -30,3 +30,15 @@ total usage safely under the free tier even without relying on the
 provider's own error response. This is a concrete, measured
 demonstration of Section 4.11's "keep this affordable" design goal
 under real usage.
+## Observed: model deprecation mid-project (Groq)
+The originally configured model (llama-3.3-70b-versatile) was deprecated
+by Groq (announced 2026-06-17) and returned a hard 404 model_not_found on
+every call. All surrounding fail-safe logic (try/except in investigate(),
+"Insufficient Context" default) handled this correctly with zero impact
+on the rest of the pipeline - escalation, HITL gating, forensic capture,
+and verification-gated recovery all continued to function normally with
+the agent simply contributing no corrective events. Migrated to
+openai/gpt-oss-120b per Groq's official deprecation guidance. This is a
+second real instance (after Gemini's free-tier quota) of the "vendor
+churn is a real operational risk for a bounded external-API dependency"
+finding relevant to Section 7's production-readiness discussion.
