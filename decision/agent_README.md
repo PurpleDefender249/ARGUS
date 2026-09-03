@@ -16,3 +16,17 @@ and an audit trail, not veto power, per the project's scope decision.
 
 Requires ANTHROPIC_API_KEY in decision/.env (gitignored). Run PDP with
 `sudo -E` to preserve the environment variable under sudo.
+## Observed: free-tier rate limiting under realistic test load
+During Phase 8 testing, Gemini's free tier (20 requests/day for
+gemini-2.5-flash) was exhausted mid-test, since nearly every distinct
+Wazuh/Suricata signature counted as "novel" on first sight. All 429
+RESOURCE_EXHAUSTED responses were handled gracefully - the agent's
+try/except correctly defaulted to "Insufficient Context" with no crash
+or corrective event, demonstrating the fail-safe design works under real
+API failure, not just in theory. Mitigated by (1) excluding well-
+understood routine signatures from the novelty trigger entirely, and
+(2) adding a self-imposed daily call budget inside the agent, keeping
+total usage safely under the free tier even without relying on the
+provider's own error response. This is a concrete, measured
+demonstration of Section 4.11's "keep this affordable" design goal
+under real usage.
