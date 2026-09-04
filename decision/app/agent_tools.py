@@ -33,6 +33,9 @@ def get_recent_related_events(engine, asset_id: str, window_seconds: int = 60) -
         {"domain": e.domain, "signature": e.signature, "seconds_ago": round(now - e.timestamp, 1)}
         for e in state.events if now - e.timestamp <= window_seconds
     ]
+    # Cap regardless of window size - prevents oversized tool results during
+    # bursts from exceeding the model's per-request token budget.
+    recent.sort(key=lambda e: e["seconds_ago"])
     return {"events": recent}
 
 

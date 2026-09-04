@@ -8,6 +8,7 @@ with a self-imposed daily call budget as a defensive rate-limit measure."""
 import os
 import json
 import time as _time
+import asyncio
 from dotenv import load_dotenv
 from groq import Groq
 
@@ -27,6 +28,7 @@ MODEL = "openai/gpt-oss-120b"
 # Gemini's free tier was exhausted mid-test at 20 req/day).
 _DAILY_CALL_LIMIT = 100
 _call_log: list[float] = []
+_agent_lock = asyncio.Lock()
 
 SYSTEM_PROMPT = """You are the ARGUS Investigation & Scoring Assistant, a bounded \
 component of an automated data center containment system. You are being asked to \

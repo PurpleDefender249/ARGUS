@@ -8,6 +8,13 @@ TABLE = "inet argus_enforcement"
 CHAIN = "input"
 ENFORCEMENT_CPL_THRESHOLD = 2  # CPL <= this triggers a block
 
+# Section 4.3 hard constraint: the host's own management address must
+# never be blocked below CPL 1, regardless of what triggered escalation -
+# this protects the PDP's own control-plane path (and, on this host,
+# Suricata/Wazuh/logging, which all run on this same address).
+CONTROL_PLANE_PROTECTED_IPS = {"192.168.50.10"}
+CONTROL_PLANE_PROTECTED_UNTIL_CPL = 1
+
 
 class EnforceRequest(BaseModel):
     asset_id: str
@@ -50,6 +57,11 @@ def _remove_block(ip: str):
 
 @app.post("/enforce")
 def enforce(req: EnforceRequest):
+    if (req.suspect_ip in CONTROL_PLANE_PROTECTED_IPS
+            and req.cpl > CONTROL_PLANE_PROTECTED_UNTIL_CPL):
+        return {"asset_id": req.asset_id, "cpl": req.cpl,
+                "action": f"REFUSED - {req.suspect_ip} is control-plane protected until CPL {CONTROL_PLANE_PROTECTED_UNTIL_CPL}"}
+
     if req.cpl <= ENFORCEMENT_CPL_THRESHOLD and req.suspect_ip:
         _add_block(req.suspect_ip)
         action = f"blocked {req.suspect_ip}"

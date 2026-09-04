@@ -20,6 +20,24 @@ ASSETS = _classification["assets"]
 DEFAULT_ASSET_ID = "argus-host"
 DEFAULT_TIER_WEIGHT = TIERS["internal"]["weight"]
 
+# Maps observable network destinations to real asset_ids from
+# classification.yaml. Falls back to DEFAULT_ASSET_ID (the host itself)
+# for anything unmatched - e.g. host-level Wazuh events, or traffic to
+# services not yet mapped here.
+_ASSET_NETWORK_MAP = {
+    ("192.168.50.10", 8080): "web-frontend",   # external-facing, pre-NAT
+    "172.30.0.10": "web-frontend",             # internal bridge address
+    "172.30.0.20": "customer-database",
+}
+
+def resolve_asset_id(dest_ip: str | None, dest_port: int | None) -> str:
+    if dest_ip is None:
+        return DEFAULT_ASSET_ID
+    if (dest_ip, dest_port) in _ASSET_NETWORK_MAP:
+        return _ASSET_NETWORK_MAP[(dest_ip, dest_port)]
+    if dest_ip in _ASSET_NETWORK_MAP:
+        return _ASSET_NETWORK_MAP[dest_ip]
+    return DEFAULT_ASSET_ID
 
 def get_asset_weight(asset_id: str) -> int:
     """Return V_i for a given asset, falling back to the internal tier weight."""

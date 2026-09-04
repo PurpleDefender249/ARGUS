@@ -5,6 +5,7 @@ from pathlib import Path
 from app.threat_index import ThreatEvent, ThreatIndexEngine
 from app.severity_table import map_suricata_event, map_wazuh_event
 from app.config import DEFAULT_ASSET_ID
+from app.config import resolve_asset_id
 
 SURICATA_LOG = Path("/var/log/suricata/eve.json")
 WAZUH_LOG = Path("/var/ossec/logs/alerts/alerts.json")
@@ -12,12 +13,15 @@ WAZUH_LOG = Path("/var/ossec/logs/alerts/alerts.json")
 # Per-asset set of signatures already seen - drives the Phase 8 novelty
 # trigger for the Investigation Agent (Section 4.11).
 _seen_signatures: dict[str, set[str]] = {}
+import asyncio as _asyncio
+_investigation_lock = _asyncio.Lock()
 
 # Well-understood routine events - never worth an agent call, regardless
 # of novelty. Keeps agent invocations reserved for genuinely unusual events.
 _ROUTINE_SIGNATURES_SUBSTR = [
     "PAM: Login session", "sshd: authentication success",
     "Listened ports status",
+    "SURICATA ",  # Suricata's own decoder/protocol-anomaly events, not attacker signatures
 ]
 
 
@@ -66,9 +70,10 @@ def _schedule_investigation(loop, engine, asset_id, signature, domain, src_ip):
 
 async def _investigate_and_adjust(engine, asset_id, signature, domain, src_ip):
     from app.agent import investigate
-
-    loop = asyncio.get_running_loop()
-    verdict = await loop.run_in_executor(None, investigate, engine, asset_id, signature, domain, src_ip)
+    async with _investigation_lock:
+        loop = asyncio.get_running_loop()
+        verdict = await loop.run_in_executor(None, investigate, engine, asset_id, signature, domain, src_ip)
+        await asyncio.sleep(1)
 
     label = verdict.get("verdict", "Insufficient Context")
     S = verdict.get("suggested_S", 3.0)
@@ -92,7 +97,9 @@ def _handle_suricata_line(engine: ThreatIndexEngine, raw: dict, loop):
         return
     try:
         signature = raw["alert"]["signature"]
-        asset_id = DEFAULT_ASSET_ID
+        dest_ip = raw.get("dest_ip")
+        dest_port = raw.get("dest_port")
+        asset_id = resolve_asset_id(dest_ip, dest_port)
         is_novel = _is_novel(asset_id, signature)
 
         S, C = map_suricata_event(raw)
