@@ -64,3 +64,20 @@ deliberate non-events for Insufficient Context) correctly feeding the
 deterministic Threat Index formula. HITL_TIMEOUT_SECONDS reverted to its
 designed value (30s) after testing with an extended window (90s) for
 manual-approval reliability.
+
+## Observed: overbroad legacy test rules + unbounded tool payload under real load
+Introducing real multi-asset traffic (Nmap scan, Juice Shop HTTP traffic)
+exposed two compounding issues absent in single-asset testing: (1) two
+Phase 8 test rules using unqualified "tcp any any -> $HOME_NET any"
+became massively overbroad once HOME_NET expanded to include the
+container subnet, generating near-continuous false novelty triggers;
+(2) get_recent_related_events had no cap, and during the resulting
+event burst produced a tool-result payload large enough to trigger a
+413 "request too large" error from the model provider. Both fixed:
+removed the overbroad rules, capped tool output to the 8 most recent
+events, added Suricata's own protocol-anomaly event category to the
+routine-signature exclusion list, and serialized agent investigations
+with a lock to stay under per-minute token limits. This is a concrete
+demonstration of why single-asset testing is insufficient validation -
+multi-asset, realistic traffic volume surfaced real scaling issues that
+narrower testing never would have.
