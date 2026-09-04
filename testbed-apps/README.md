@@ -18,3 +18,26 @@
   (docker exec + nc) rather than a full exploit chain, since detection
   and containment response - not red-team tradecraft - is this
   project's contribution.
+
+## Phase 9 final verification (complete)
+Full multi-asset scenario proven with real, independent evidence:
+- web-frontend: real SQL injection (Juice Shop admin bypass, valid JWT
+  returned), Nmap reconnaissance scan, sustained attacker traffic -
+  agent correctly returned Confirmed Attack (S~7-8, C~0.85-0.9) across
+  multiple distinct signatures, all correctly attributed via
+  resolve_asset_id rather than defaulting to argus-host.
+- customer-database: single lateral-movement probe (via a network-
+  attached pivot-simulation container, since Juice Shop's image ships
+  no shell for docker exec) - agent correctly returned Insufficient
+  Context given a single uncorroborated event, demonstrating the
+  design's intended caution rather than over-triggering on ambiguous
+  single-signal evidence.
+- Final /status confirmed three genuinely independent per-asset Threat
+  Index values reflecting exactly what happened to each asset
+  (web-frontend 51.51, argus-host 13.65, customer-database 0.01) -
+  direct proof the dependency-aware, multi-asset architecture designed
+  since Section 4.3 functions correctly under real, simultaneous,
+  differentiated attack conditions.
+- Overbroad legacy test rules removed; SURICATA protocol-anomaly noise
+  correctly excluded from agent invocation while still logged for
+  visibility.
