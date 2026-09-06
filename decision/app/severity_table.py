@@ -11,6 +11,16 @@ def map_suricata_event(alert: dict) -> tuple[float, float]:
     severity_map = {1: 9.0, 2: 6.0, 3: 3.0}
     S = severity_map.get(sev, 3.0)
 
+    # Phase 9b tuning (Section 4.4 proportionality): Suricata tags ET SCAN
+    # and protocol-anomaly rules severity-1 (critical), but recon is NOT an
+    # exploit. Downweight so a bare scan dwells at read-only CPL 3 instead
+    # of bounding to CPL 1 on event volume alone.
+    signature = alert["alert"].get("signature", "")
+    if "ET SCAN" in signature:
+        S = 2.0
+    elif signature.startswith("SURICATA"):
+        S = 1.5
+
     # Our own hand-written test rule vs. a real ET Open signature
     C = 0.5 if sig_id == 1000001 else 0.85
 

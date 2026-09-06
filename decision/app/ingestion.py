@@ -84,7 +84,7 @@ async def _investigate_and_adjust(engine, asset_id, signature, domain, src_ip):
         return
 
     corrective_event = ThreatEvent(
-        timestamp=time.time(), domain=domain,
+        timestamp=time.time(), domain="agent",
         signature=f"[agent-reviewed] {signature} -> {label}",
         S=S, C=C, asset_id=asset_id, src_ip=src_ip,
     )

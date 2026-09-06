@@ -6,8 +6,12 @@ from app.config import get_asset_weight
 # Tunable constants (reference starting values, per Section 4.4 - to be
 # empirically refined once real attack scenarios exist in Phase 9)
 GAMMA = 0.05          # decay constant
-LAMBDA = 1.5          # velocity sensitivity
+LAMBDA = 0.8          # velocity sensitivity
 TRAILING_WINDOW = 30  # seconds, for velocity + corroboration
+SIGNATURE_CAP = 3     # Phase 9b tuning: max contributions per signature,
+                      # so a burst of N identical alerts (e.g. one custom
+                      # rule firing 38x from a single scan) counts as a
+                      # handful of detections, not N independent ones.
 
 
 @dataclass
@@ -39,8 +43,19 @@ class AssetState:
         self.events = [e for e in self.events if now - e.timestamp < max_age]
 
     def score(self, now: float) -> float:
-        raw = sum(e.contribution(now) for e in self.events)
-        recent = [e for e in self.events if now - e.timestamp <= TRAILING_WINDOW]
+        # Dedup: keep only the SIGNATURE_CAP strongest contributions per
+        # signature so repeated identical alerts can't saturate the index.
+        per_sig: dict[str, list[float]] = {}
+        for e in self.events:
+            if now - e.timestamp >= 600:
+                continue
+            per_sig.setdefault(e.signature, []).append(e.contribution(now))
+        raw = sum(
+            sum(sorted(contribs, reverse=True)[:SIGNATURE_CAP])
+            for contribs in per_sig.values()
+        )
+        recent = [e for e in self.events
+                  if 0 < now - e.timestamp <= TRAILING_WINDOW]
         velocity_boost = 1 + LAMBDA * (len(recent) / TRAILING_WINDOW)
         return min(100.0, raw * velocity_boost)
 

@@ -21,6 +21,7 @@ N8N_CAPTURE_URL = "http://localhost:5678/webhook/capture"
 N8N_VERIFY_URL = "http://localhost:5678/webhook/verify"
 FORENSIC_CPL_THRESHOLD = 2
 HITL_TIMEOUT_SECONDS = 90
+OPA_DATA_URL = "http://localhost:8181/v1/data/cpl"
 
 metric_threat_index = Gauge(
     "argus_threat_index", "Current Threat Index per asset", ["asset_id"]
@@ -105,6 +106,12 @@ async def _enforcement_loop():
                 if _last_reported_cpl.get(asset_id) != cpl:
                     state = engine.assets.get(asset_id)
                     suspect_ip = state.latest_network_src_ip() if state else None
+
+                    try:
+                        await client.put(f"{OPA_DATA_URL}/{asset_id}", json=cpl)
+                        print(f"[api-pep] pushed CPL {cpl} for {asset_id} to OPA")
+                    except httpx.HTTPError as e:
+                        print(f"[api-pep] OPA push failed: {type(e).__name__}: {e!r}")
 
                     if cpl <= FORENSIC_CPL_THRESHOLD:
                         await _request_hitl_approval(asset_id, cpl, suspect_ip)
