@@ -6,6 +6,7 @@ from app.threat_index import ThreatEvent, ThreatIndexEngine
 from app.severity_table import map_suricata_event, map_wazuh_event
 from app.config import DEFAULT_ASSET_ID
 from app.config import resolve_asset_id
+from app.event_log import log_event
 
 SURICATA_LOG = Path("/var/log/suricata/eve.json")
 WAZUH_LOG = Path("/var/ossec/logs/alerts/alerts.json")
@@ -78,6 +79,8 @@ async def _investigate_and_adjust(engine, asset_id, signature, domain, src_ip):
     label = verdict.get("verdict", "Insufficient Context")
     S = verdict.get("suggested_S", 3.0)
     C = verdict.get("suggested_C", 0.3)
+
+    log_event("agent_verdict", f"AI Investigation Assistant verdict for {asset_id}/{signature}: {label}", asset_id, None, {"signature": signature, "S": S, "C": C})
 
     if label == "Insufficient Context":
         print(f"[agent] holding - no corrective event added for {signature}")

@@ -12,6 +12,9 @@ SIGNATURE_CAP = 3     # Phase 9b tuning: max contributions per signature,
                       # so a burst of N identical alerts (e.g. one custom
                       # rule firing 38x from a single scan) counts as a
                       # handful of detections, not N independent ones.
+VELOCITY_CAP = 20     # Phase 9b tuning: cap on recent-event count used in
+                      # the velocity boost, so rapid bursts amplify the
+                      # index without multiplying it without bound.
 
 
 @dataclass
@@ -46,17 +49,19 @@ class AssetState:
         # Dedup: keep only the SIGNATURE_CAP strongest contributions per
         # signature so repeated identical alerts can't saturate the index.
         per_sig: dict[str, list[float]] = {}
+        recent = 0
         for e in self.events:
             if now - e.timestamp >= 600:
                 continue
             per_sig.setdefault(e.signature, []).append(e.contribution(now))
+            if 0 < now - e.timestamp <= TRAILING_WINDOW:
+                recent += 1
         raw = sum(
             sum(sorted(contribs, reverse=True)[:SIGNATURE_CAP])
             for contribs in per_sig.values()
         )
-        recent = [e for e in self.events
-                  if 0 < now - e.timestamp <= TRAILING_WINDOW]
-        velocity_boost = 1 + LAMBDA * (len(recent) / TRAILING_WINDOW)
+        recent = min(recent, VELOCITY_CAP)
+        velocity_boost = 1 + LAMBDA * (recent / TRAILING_WINDOW)
         return min(100.0, raw * velocity_boost)
 
     def corroborated(self, now: float) -> bool:

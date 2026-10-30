@@ -12,3 +12,11 @@ recovery/evidence/
 # Logs
 *.log
 .env
+# Runtime state and databases (not source)
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.orig_retry
+.venv/
+venv/

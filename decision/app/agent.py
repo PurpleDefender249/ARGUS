@@ -10,7 +10,7 @@ import json
 import time as _time
 import asyncio
 from dotenv import load_dotenv
-from groq import Groq
+from groq import Groq, BadRequestError, RateLimitError
 
 from app.agent_tools import (
     get_asset_classification, get_recent_related_events,
@@ -121,6 +121,34 @@ def _parse_verdict_text(text: str) -> dict:
     return json.loads(text)
 
 
+def _create_with_retry(messages, attempts=3):
+    """Retry transient provider rejections. gpt-oss intermittently emits
+    tool calls whose names are not in the schema (e.g. 'JSON', or a mangled
+    'check_ip_against_watchlist<|channel|>commentary'); the API rejects those
+    server-side as tool_use_failed before we see them. TPM rate limits (429)
+    are also transient. A bounded retry almost always lands a clean verdict;
+    only genuine failures are re-raised for the generic handler to absorb."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return _client.chat.completions.create(
+                model=MODEL,
+                messages=messages,
+                tools=_TOOLS,
+                max_tokens=1024,
+            )
+        except BadRequestError as e:
+            if "tool_use_failed" in str(e) or "request.tools" in str(e):
+                print(f"[agent] provider rejected spurious tool call "
+                      f"(attempt {attempt}/{attempts}) - retrying")
+                _time.sleep(1.0 * attempt)
+            else:
+                raise
+        except RateLimitError:
+            print(f"[agent] provider rate limit hit (attempt {attempt}/{attempts}) - retrying")
+            _time.sleep(2.0 * attempt)
+    raise RuntimeError("Groq rejected generation after all retries")
+
+
 def investigate(engine, asset_id: str, signature: str, domain: str, src_ip: str | None) -> dict:
     """Runs the bounded ReAct loop against Groq. Returns a verdict dict.
     Fails safe to Insufficient Context on any error or budget exhaustion
@@ -148,12 +176,7 @@ def investigate(engine, asset_id: str, signature: str, domain: str, src_ip: str 
     try:
         for _ in range(MAX_STEPS):
             _call_log.append(_time.time())
-            response = _client.chat.completions.create(
-                model=MODEL,
-                messages=messages,
-                tools=_TOOLS,
-                max_tokens=1024,
-            )
+            response = _create_with_retry(messages)
             message = response.choices[0].message
             messages.append(message.model_dump(exclude_none=True))
 

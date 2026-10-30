@@ -54,3 +54,8 @@ assets:
     tier: internal
     role: control-plane
     description: "ARGUS Decision Layer - out-of-band management channel, must never be isolated except at CPL 1"
+
+  server-room:
+    tier: restricted
+    role: data-plane
+    description: "Physical server room - protected by ultrasonic IDS"

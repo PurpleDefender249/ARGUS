@@ -35,6 +35,13 @@ dependencies:
       - monitoring-service
       - pdp-service
 
+  server-room:
+    depends_on: []
+    control_plane_dependencies:
+      - auth-service
+      - logging-service
+      - monitoring-service
+      - pdp-service
 # This is the hard constraint from Section 4.3: enforcement rules affecting anything
 # listed under control_plane_dependencies above may only be generated once the
 # system reaches this posture level. Below it, the enforcement layer (Phase 5)
